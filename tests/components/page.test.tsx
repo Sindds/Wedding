@@ -157,7 +157,6 @@ describe('Главная страница', () => {
     const date = screen.getByText(/начало в 16:00/).closest('p')!
     expect(invite).not.toBe(date)
     expect(invite.compareDocumentPosition(date) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    // обе фразы — под фото
     expect(screen.getByTestId('star-chart').compareDocumentPosition(invite) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 

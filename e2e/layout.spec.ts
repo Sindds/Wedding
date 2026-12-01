@@ -73,7 +73,6 @@ test('R14: каллиграфические шрифты применены к �
   for (const sel of ['.hero-lead', '.hero-sub', 'label[for=guest-name]', '#rsvp button[type=submit]', '#guest-name']) {
     expect(await first(sel), sel).toBe(hand)
   }
-  // файлы реально загружены (а не подставлен запасной шрифт)
   const loaded = await page.evaluate(([a, b]) => document.fonts.check(`40px "${a}"`) && document.fonts.check(`20px "${b}"`), [script, hand])
   expect(loaded).toBe(true)
 })
@@ -93,8 +92,7 @@ test('Фразы поменялись местами и стилями: приг
   const date = page.locator('#hero p', { hasText: 'начало в 16:00' })
   const [iBox, dBox] = [(await invite.boundingBox())!, (await date.boundingBox())!]
   expect(iBox.y + iBox.height, 'приглашение выше даты').toBeLessThanOrEqual(dBox.y)
-  // Для каждого токена — свой новый элемент: если перекрашивать один и тот же, в режиме «уменьшить движение»
-  // срабатывает переход 0.01ms и браузер ещё отдаёт прежний цвет
+  // Для каждого токена создаём элемент, чтобы переход цвета не влиял на замер.
   const tokens = await page.evaluate(() => {
     const read = (v: string) => {
       const probe = document.createElement('span'); probe.style.color = `var(${v})`
@@ -118,7 +116,6 @@ for (const mode of ['reduce', 'no-preference'] as const) {
         const cs = getComputedStyle(el); const len = (el as SVGLineElement).getTotalLength()
         const dash = cs.strokeDasharray === 'none' ? [len, 0] : cs.strokeDasharray.split(/[ ,]+/).map(parseFloat)
         const pathLen = parseFloat(el.getAttribute('pathLength') || '0') || len
-        // видимая доля: длина штриха относительно всей линии (в единицах pathLength)
         return { visible: cs.opacity !== '0' && dash[0] / pathLen >= 0.99 }
       }))
     expect(lines.length).toBeGreaterThanOrEqual(25)
@@ -126,7 +123,6 @@ for (const mode of ['reduce', 'no-preference'] as const) {
   })
 }
 
-// Анимации не должны незаметно пропасть: замеряем их в браузере во время прокрутки
 test('Анимации: секции проявляются и выезжают, стрелки часов докручиваются до 16:00, форма появляется', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')

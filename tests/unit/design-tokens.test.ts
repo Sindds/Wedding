@@ -3,8 +3,6 @@ import { describe, it, expect } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
 
-// Та же проверка, что делает validate-tokens.cjs из скилла ui-ux-pro-max:design-system:
-// в компонентах не должно быть захардкоженных цветов — только токены из app/tokens.css
 const ROOTS = ['components', 'app']
 const HEX = /#(?:[0-9a-fA-F]{3}){1,2}\b/g
 const RGB = /rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+/gi

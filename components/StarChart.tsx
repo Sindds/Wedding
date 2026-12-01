@@ -4,11 +4,6 @@ import { motion, type Variants } from 'motion/react'
 import { EASE_OUT } from '@/components/motion/tokens'
 import { AQUARIUS, TAURUS, CHART, FIELD_STARS, layoutConstellation } from '@/components/chart/constellations'
 
-/**
- * Карта неба в стиле старинного атласа. В центре — фото пары (половина диаметра карты).
- * Слева, у Марины, — созвездие Водолея, справа, у Дмитрия, — созвездие Тельца: настоящие звёзды
- * и линии фигур из каталога (см. components/chart/constellations.ts). Пунктир ведёт от каждой фигуры к фото.
- */
 const C = CHART.c
 export const PHOTO_R = CHART.photoR
 const TICKS_SMALL = (2 * Math.PI * 300) / 72

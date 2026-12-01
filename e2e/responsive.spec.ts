@@ -1,6 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
 
-// 280 — Galaxy Fold, 320 — iPhone SE 1-го поколения, дальше популярные телефоны, планшеты и десктопы
 const VIEWPORTS: Array<[number, number]> = [
   [280, 653], [320, 568], [360, 740], [375, 667], [390, 844], [414, 896],
   [768, 1024], [1024, 768], [1280, 800], [1440, 900], [1920, 1080],
@@ -29,8 +28,6 @@ for (const [w, h] of VIEWPORTS) {
     await insideViewport(page, 'rsvp-panel', w)
     for (const id of ['calendar', 'clock', 'house-photo']) await insideViewport(page, id, w)
 
-    // R15: всё по центру. На телефоне — каждый блок; на широком экране детали стоят в три колонки,
-    // поэтому там проверяем имена, карту, заголовки и форму
     const ids = w < 768
       ? ['names', 'star-chart', 'calendar', 'clock', 'house-photo', 'rsvp-panel']
       : ['names', 'star-chart', 'rsvp-panel']
@@ -43,18 +40,15 @@ for (const [w, h] of VIEWPORTS) {
       expect(align, `${sel} выровнен по центру`).toBe('center')
     }
 
-    // R13: фото занимает не меньше 45% диаметра карты и загружено
     const chart = (await page.getByTestId('star-chart').boundingBox())!
     const photo = (await page.getByTestId('chart-photo').boundingBox())!
     expect(photo.width / chart.width, 'доля фото в карте').toBeGreaterThanOrEqual(0.45)
     const loaded = await page.getByTestId('chart-photo').locator('img').evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)
     expect(loaded, 'фото загружено').toBe(true)
 
-    // имена вместе и целиком над фото
     const namesBox = (await page.getByTestId('names').boundingBox())!
     expect(namesBox.y + namesBox.height, 'имена выше фото').toBeLessThanOrEqual(photo.y)
 
-    // дом виден целиком: рамка повторяет пропорции фото (1444×861), значит ничего не обрезано
     const house = await page.getByTestId('house-photo').locator('img').evaluate((i: HTMLImageElement) => {
       const r = i.getBoundingClientRect()
       return { loaded: i.complete && i.naturalWidth > 0, natural: i.naturalWidth / i.naturalHeight, shown: r.width / r.height, fit: getComputedStyle(i).objectFit }
@@ -62,12 +56,10 @@ for (const [w, h] of VIEWPORTS) {
     expect(house.loaded, 'фото дома загружено').toBe(true)
     expect(Math.abs(house.shown / house.natural - 1), 'пропорции рамки = пропорциям фото').toBeLessThanOrEqual(0.01)
 
-    // R16: цифра 12 целиком внутри сердечка
     const heart = (await page.locator('[data-day="12"] svg').boundingBox())!
     const num = (await page.locator('[data-day="12"] .cal-heart-num').boundingBox())!
     expect(num.x >= heart.x && num.x + num.width <= heart.x + heart.width && num.y >= heart.y && num.y + num.height <= heart.y + heart.height, '12 внутри сердца').toBe(true)
 
-    // «большим шрифтом» — имена не должны мельчать ради влезания
     const size = await page.getByTestId('name-a').evaluate((el) => parseFloat(getComputedStyle(el).fontSize))
     expect(size, 'кегль имени').toBeGreaterThanOrEqual(w < 768 ? 40 : 64)
   })
@@ -142,14 +134,12 @@ test('«и» всегда на одной строке с «Марина»', asy
   }
 })
 
-// Порядок в первом экране: фото → текст приглашения → дата и время
 test('текст приглашения визуально выше даты на всех ширинах', async ({ page }) => {
   for (const [w, h] of [[280, 653], [390, 844], [1024, 768], [1440, 900]] as Array<[number, number]>) {
     await page.setViewportSize({ width: w, height: h })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/')
     const photo = (await page.getByTestId('chart-photo').boundingBox())!
-    // ищем по тексту, а не по классам: классы теперь по роли (hero-lead / hero-sub)
     const text = (await page.locator('#hero p', { hasText: 'Мы приглашаем Вас' }).boundingBox())!
     const date = (await page.locator('#hero p', { hasText: 'начало в 16:00' }).boundingBox())!
     expect(text.y, `текст ниже фото при ${w}px`).toBeGreaterThan(photo.y + photo.height)

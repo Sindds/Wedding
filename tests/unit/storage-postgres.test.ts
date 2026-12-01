@@ -1,9 +1,4 @@
 // @vitest-environment node
-/**
- * Проверка Postgres-хранилища на настоящей базе.
- * Запускается, только если задан TEST_DATABASE_URL (отдельная тестовая база — таблица очищается!):
- *   TEST_DATABASE_URL=postgres://postgres@127.0.0.1:5432/rsvp_test npm test
- */
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest'
 import { Pool } from 'pg'
 import { createPostgresStorage, TABLE } from '@/lib/storage-postgres'

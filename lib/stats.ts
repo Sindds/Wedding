@@ -1,7 +1,6 @@
 import type { AdminStats, RsvpEntry } from '@/types'
 import { CUSTOM_FALLBACK_LABEL } from '@/lib/constants'
 
-/** Статистика для админки: количество ответов и популярность напитков. */
 export function computeStats(entries: RsvpEntry[]): AdminStats {
   const drinkCounts: Record<string, number> = {}
   for (const e of entries) {

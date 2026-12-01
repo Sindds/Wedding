@@ -1,6 +1,5 @@
 import type { Config } from 'tailwindcss'
 
-/** Tailwind ссылается только на семантические токены из app/tokens.css. */
 const config: Config = {
   content: [
     './components/**/*.{js,ts,jsx,tsx,mdx}',

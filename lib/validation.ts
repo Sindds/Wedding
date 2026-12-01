@@ -8,10 +8,6 @@ export interface ValidationError {
 
 const str = (v: unknown): string => (typeof v === 'string' ? v.trim() : '')
 
-/**
- * Приводит произвольный ввод (JSON с клиента, старый черновик из localStorage)
- * к строгой форме RsvpFormData. Неизвестные поля — включая удалённое `attendance` — отбрасываются.
- */
 export function normalizeRsvpPayload(input: unknown): RsvpFormData {
   const src = input && typeof input === 'object' && !Array.isArray(input)
     ? (input as Record<string, unknown>)
@@ -51,7 +47,6 @@ export function validateRsvpForm(data: Partial<RsvpFormData>): ValidationError[]
       errors.push({ field: 'customDrink', message: `Не длиннее ${LIMITS.customDrink} символов` })
     }
   }
-
 
   return errors
 }

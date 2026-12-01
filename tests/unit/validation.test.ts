@@ -28,9 +28,7 @@ describe('validateRsvpForm', () => {
     expect(validateRsvpForm({ ...valid, drinks: ['custom'], customDrink: 'Морс' })).toEqual([])
   })
 
-
   it('больше не знает о поле attendance («вторая половинка» удалена)', () => {
-    // даже старое значение «не приду» не отключает проверку напитков
     const legacy = { ...valid, drinks: [], attendance: 'no' } as unknown as Parameters<typeof validateRsvpForm>[0]
     const errs = validateRsvpForm(legacy)
     expect(errs.map(e => e.field)).not.toContain('attendance')

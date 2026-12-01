@@ -2,7 +2,6 @@ import { WEDDING } from '@/lib/wedding'
 
 const WEEKDAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс']
 
-/** Календарь месяца свадьбы; день торжества — в красном сердце с цифрой внутри. */
 export default function Calendar() {
   const { year, monthIndex, day } = WEDDING
   const lead = (new Date(Date.UTC(year, monthIndex, 1)).getUTCDay() + 6) % 7 // неделя с понедельника

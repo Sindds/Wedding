@@ -3,11 +3,6 @@
 import { motion } from 'motion/react'
 import { EASE_OUT } from '@/components/motion/tokens'
 
-/**
- * Небесные часы: 60 минутных делений, звёзды вместо часовых меток, цифры 12/3/6/9 каллиграфией,
- * окошко «16:00». Итоговое положение стрелок (16:00) записано прямо в разметке (transform у внешней группы),
- * анимация лишь докручивает их из 12:00 — поэтому без анимаций часы всё равно показывают 16:00.
- */
 const C = 100
 const MIN_TICK = (2 * Math.PI * 86) / 60
 
@@ -40,14 +35,12 @@ export default function CelestialClock() {
         <rect className="clock-window" x={78} y={126} width={44} height={22} rx={11} />
         <text className="clock-digital" x={C} y={137.5}>16:00</text>
 
-        {/* минутная — на 12 (4 полных оборота при появлении) */}
         <g transform={`rotate(0 ${C} ${C})`}>
           <motion.g className="clock-sweep" {...sweep(-1440)}>
             <path className="clock-hand-min" d="M100 100 L97.4 95 L100 22 L102.6 95 Z" />
             <Sparkle x={100} y={20} s={5} />
           </motion.g>
         </g>
-        {/* часовая — на 4, то есть 16:00 */}
         <g transform={`rotate(120 ${C} ${C})`}>
           <motion.g className="clock-sweep" {...sweep(-120)}>
             <path className="clock-hand-hour" d="M100 100 C94 88 94 68 100 50 C106 68 106 88 100 100 Z" />

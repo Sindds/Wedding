@@ -30,6 +30,5 @@ if (typeof window !== 'undefined') {
   })) as unknown as typeof window.matchMedia
   window.scrollTo = vi.fn() as unknown as typeof window.scrollTo
   Element.prototype.scrollIntoView = vi.fn()
-  // canvas в jsdom не реализован: компонент снега должен это переживать
   HTMLCanvasElement.prototype.getContext = (() => null) as unknown as typeof HTMLCanvasElement.prototype.getContext
 }
