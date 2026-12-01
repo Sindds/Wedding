@@ -3,18 +3,7 @@ import path from 'node:path'
 import type { RsvpEntry } from '@/types'
 import type { Storage } from '@/lib/storage'
 
-/**
- * Файловое хранилище ответов (JSON).
- *
- * Что исправлено относительно исходной версии:
- * 1. Очередь операций: одновременные отправки больше не затирают друг друга
- *    (раньше read-modify-write без блокировки терял ответы).
- * 2. Атомарная запись: пишем во временный файл и переименовываем.
- * 3. Битый JSON не затирается молча — сохраняется копия rsvp.corrupt-<время>.json.
- *
- * Очередь работает в пределах одного процесса Node — этого достаточно для `next start` и локальной разработки.
- * На Vercel файловая система временная — там используется Postgres (lib/storage-postgres.ts).
- */
+// Очередь синхронизирует запись в пределах одного процесса Node.js.
 export function createFileStorage(file: string): Storage {
   let queue: Promise<unknown> = Promise.resolve()
 
@@ -64,7 +53,6 @@ export function createFileStorage(file: string): Storage {
         await writeUnsafe(entries)
       }),
 
-    /** Возвращает количество реально удалённых записей. */
     deleteEntries: (ids: string[]) =>
       exclusive(async () => {
         const entries = await readUnsafe()

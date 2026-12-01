@@ -3,15 +3,6 @@
 import { useEffect, useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 
-/**
- * Космос в несколько слоёв (как в Star Walk 2):
- *  • дальний — Млечный Путь (WebP), медленно «дышит» яркостью;
- *  • ближний — звёздное небо, делает полный оборот за 10 минут;
- *  • яркие звёзды с лучами мерцают каждая в своём ритме;
- *  • изредка пролетают падающие звёзды.
- * Прокрутка и курсор (на компьютере) дают параллакс: ближний слой смещается сильнее дальнего.
- * При «уменьшить движение» всё неподвижно (см. globals.css).
- */
 const GLINTS: Array<{ x: number; y: number; warm?: boolean; tw: number; d: number }> = [
   { x: 12, y: 9, tw: 3.1, d: 0 },    { x: 86, y: 7, tw: 4.2, d: 1.3 },  { x: 70, y: 22, warm: true, tw: 3.6, d: 0.6 },
   { x: 6, y: 38, tw: 5.0, d: 2.2 },  { x: 93, y: 44, tw: 2.8, d: 0.9 }, { x: 24, y: 58, warm: true, tw: 4.6, d: 1.8 },

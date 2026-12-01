@@ -3,20 +3,6 @@ import { attachDatabasePool } from '@vercel/functions'
 import type { DrinkOption, RsvpEntry } from '@/types'
 import type { Storage } from '@/lib/storage'
 
-/**
- * Хранилище ответов в PostgreSQL (на Vercel — Neon из Vercel Marketplace).
- *
- * Почему так устроено:
- * 1. Пул соединений создаётся один раз на экземпляр функции и переиспользуется между запросами.
- *    attachDatabasePool закрывает простаивающие соединения до «заморозки» функции на Vercel,
- *    чтобы они не копились в базе. Вне Vercel эта функция ничего не делает.
- *    Источник: https://vercel.com/kb/guide/connection-pooling-with-functions
- * 2. Таблица создаётся сама при первом обращении (CREATE TABLE IF NOT EXISTS) —
- *    не нужно ничего запускать руками. Та же схема лежит в db/schema.sql.
- * 3. Одновременные отправки формы не теряются: каждая — отдельный INSERT,
- *    а не «прочитать весь файл → дописать → записать», как в файловом хранилище.
- */
-
 export const TABLE = 'rsvp_entries'
 
 export const SCHEMA_SQL = `
@@ -71,7 +57,6 @@ const ALREADY_EXISTS = new Set(['42P07', '23505'])
 export function createPostgresStorage(connectionString: string): Storage & { close(): Promise<void> } {
   const pool = new Pool({
     connectionString: normalizeConnectionString(connectionString),
-    // Короткий таймаут простоя — рекомендация Vercel для пулов в функциях (≈5 с)
     idleTimeoutMillis: 5_000,
     // Бесплатная база Neon «засыпает» без запросов; первое подключение после сна дольше обычного
     connectionTimeoutMillis: 15_000,
@@ -107,7 +92,6 @@ export function createPostgresStorage(connectionString: string): Storage & { clo
 
     async addEntry(entry: RsvpEntry) {
       await ensureSchema()
-      // Параметры $1…$5 — защита от SQL-инъекций: значения не вклеиваются в текст запроса
       await pool.query(
         `INSERT INTO ${TABLE} (id, name, drinks, custom_drink, submitted_at)
          VALUES ($1, $2, $3, $4, $5)`,
@@ -115,7 +99,6 @@ export function createPostgresStorage(connectionString: string): Storage & { clo
       )
     },
 
-    /** Возвращает количество реально удалённых записей. */
     async deleteEntries(ids: string[]) {
       await ensureSchema()
       const res = await pool.query(`DELETE FROM ${TABLE} WHERE id = ANY($1::text[])`, [ids])

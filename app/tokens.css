@@ -1,15 +1,4 @@
-/*
- * Дизайн-система «Звёздная карта — глубокий космос»: primitive → semantic → component.
- * Все цвета проекта живут только здесь.
- * Контраст (WCAG 2.x) посчитан по САМОЙ ЯРКОЙ точке Млечного Пути (#694BA2),
- * потому что фон закреплён и при прокрутке под любым текстом может оказаться ядро полосы:
- *   --color-text       5.96:1
- *   --color-text-soft  4.77:1
- *   --color-accent     4.70:1
- *   --color-line       3.43:1 (графика, норма 3:1)
- */
   :root {
-    /* ── 1. Primitive ─────────────────────────────────────────── */
     --space-950: #020233;
     --space-900: #07073C;
     --space-850: #0B0A42;
@@ -41,7 +30,6 @@
     --radius-lg:   1.75rem;
     --radius-pill: 999px;
 
-    /* ── 2. Semantic ──────────────────────────────────────────── */
     --color-bg:         var(--space-950);
     --color-text:       var(--frost-50);
     --color-text-soft:  var(--frost-200);
@@ -66,16 +54,13 @@
     --star-glow-warm: color-mix(in srgb, var(--gold-300) 45%, transparent);
     --moon-bg:        color-mix(in srgb, var(--frost-50) 12%, var(--space-800));
 
-    /* каллиграфия: Great Vibes — имена и заголовки, Bad Script — весь остальной текст (разборчив и мелко) */
     --font-display: var(--font-great-vibes), 'Segoe Script', cursive;
     --font-ui:      var(--font-bad-script), 'Segoe Print', cursive;
 
     /* кегль имён рассчитан по «Дмитрий» в Great Vibes: 3.54 em + росчерк 0.07 em (замер по шрифту) */
-    /* высота окна тоже ограничивает размеры — иначе на широком, но невысоком экране «Марина» уходит за первый экран */
     --name-size: clamp(3.3rem, min(19vw, 12svh), 8.5rem);
     --chart-size: min(92vw, 36rem, 50svh);
 
-    /* рукописный шрифт выглядит мельче при том же кегле — шкала крупнее обычной */
     --text-sm:   clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
     --text-base: clamp(1.14rem, 1.08rem + 0.3vw, 1.25rem);
     --text-lg:   clamp(1.28rem, 1.15rem + 0.6vw, 1.55rem);
@@ -85,7 +70,6 @@
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --dur-base: 240ms;
 
-    /* ── 3. Component ─────────────────────────────────────────── */
     --button-bg:        var(--color-accent);
     --button-bg-hover:  var(--color-accent-hover);
     --button-fg:        var(--color-on-accent);

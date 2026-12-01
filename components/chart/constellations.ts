@@ -1,17 +1,8 @@
-/**
- * Созвездия Водолея и Тельца — настоящие звёзды, а не значки зодиака.
- *
- * Координаты звёзд (J2000), звёздные величины и линии фигур взяты из открытого каталога
- * d3-celestial: https://github.com/ofrohn/d3-celestial (data/stars.6.json, constellations.lines.json),
- * © 2015 Olaf Frohn, лицензия BSD-3-Clause.
- *
- * Проекция — стереографическая (как на звёздных картах: сохраняет форму фигур), восток слева, север сверху.
- * Раскладка (поворот, масштаб, центр) подобрана перебором: фигура максимально крупная и при этом
- * не заходит на фото, за деления карты и на надпись с датой. Поворот допустим — небо над головой
- * «проворачивается» в течение ночи, форма созвездия от этого не меняется.
+/* Данные J2000 и линии фигур: d3-celestial, © 2015 Olaf Frohn (BSD-3-Clause).
+ * https://github.com/ofrohn/d3-celestial — stars.6.json и constellations.lines.json.
+ * Стереографическая проекция: север сверху, восток слева.
  */
 
-/** Геометрия карты в единицах viewBox (640×640) */
 export const CHART = { c: 320, photoR: 160, haloR: 174, innerR: 286, textR: 258, textFrom: 205, textTo: 335 } as const
 
 export type SkyStar = { id: string; name: string; ra: number; dec: number; mag: number; warm?: boolean }
@@ -106,12 +97,10 @@ export const TAURUS: Constellation = {
   layout: { ra0: 64.5316, dec0: 14.5514, rotate: 39, scale: 7.3212, cx: 544, cy: 296, offX: 4.3204, offY: -1.1651 },
 }
 
-/** Фоновые звёзды карты — вне созвездий и вне надписи */
 export const FIELD_STARS: Array<[number, number]> = [[470.1, 446.0], [435.2, 478.6], [393.4, 501.7], [347.3, 514.1], [299.5, 514.9], [253.0, 504.2], [210.4, 482.5], [174.3, 451.1], [497.7, 469.1], [456.4, 507.7]]
 
 const D = Math.PI / 180
 
-/** Радиус звезды зависит от яркости: чем меньше звёздная величина, тем крупнее */
 export function starSize(mag: number, cluster = false): number {
   const s = Math.min(5.2, Math.max(1.6, 1.6 + (4.8 - mag) * 0.85))
   return Math.round((cluster ? s * 0.7 : s) * 100) / 100
@@ -135,7 +124,6 @@ export type PlacedConstellation = {
   connector: { x1: number; y1: number; x2: number; y2: number }
 }
 
-/** Переводит небесные координаты в координаты карты по параметрам раскладки */
 export function layoutConstellation(c: Constellation): PlacedConstellation {
   const { ra0, dec0, rotate, scale, cx, cy, offX, offY } = c.layout
   const t = rotate * D, cos = Math.cos(t), sin = Math.sin(t)
@@ -151,7 +139,6 @@ export function layoutConstellation(c: Constellation): PlacedConstellation {
     const p = byId.get(a)!, q = byId.get(b)!
     return { key: `${a}-${b}`, x1: p.x, y1: p.y, x2: q.x, y2: q.y }
   })
-  // пунктир от ближайшей к фото звезды до его ореола — «созвездия сходятся к нам»
   const near = stars.reduce((m, s) => (Math.hypot(s.x - CHART.c, s.y - CHART.c) < Math.hypot(m.x - CHART.c, m.y - CHART.c) ? s : m))
   const d = Math.hypot(near.x - CHART.c, near.y - CHART.c)
   const connector = { x1: near.x, y1: near.y, x2: CHART.c + (CHART.haloR * (near.x - CHART.c)) / d, y2: CHART.c + (CHART.haloR * (near.y - CHART.c)) / d }

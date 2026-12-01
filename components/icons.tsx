@@ -1,7 +1,3 @@
-/**
- * SVG-иконки вместо эмодзи (правило ui-ux-pro-max: «No emojis as icons»).
- * Все декоративные — aria-hidden, цвет наследуют через currentColor.
- */
 type IconProps = React.SVGProps<SVGSVGElement> & { size?: number }
 
 const base = (size = 20): React.SVGProps<SVGSVGElement> => ({

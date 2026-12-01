@@ -10,7 +10,6 @@ import type { AdminStats, ExportCategory, RsvpEntry } from '@/types'
 
 const TOKEN_KEY = 'wedding_admin_token'
 
-/** Текст ошибки из ответа API ({ error }) или запасной вариант. Сервер объясняет причину: нет ADMIN_TOKEN, не подключена база и т. п. */
 async function serverError(res: Response, fallback: string): Promise<string> {
   try {
     const body = await res.json()

@@ -1,7 +1,3 @@
-/**
- * Все данные приглашения — в одном месте.
- * Чтобы сделать из проекта шаблон для другой пары, достаточно поправить этот файл.
- */
 const ADDRESS = 'Саратов, ул. Волновая, 18'
 
 export const WEDDING = {
@@ -19,10 +15,8 @@ export const WEDDING = {
   venue:      'Частный дом',
   address:    ADDRESS,
   mapUrl:     `https://yandex.ru/maps/?text=${encodeURIComponent(ADDRESS)}`,
-  /** Фото пары в /public. Кадр построен так, чтобы оба лица целиком попадали в круг. */
   photoSrc:   '/photo.webp',
   photoAlt:   'Наше фото: Дмитрий и Марина',
-  /** Фото дома в /public. Рамка повторяет пропорции снимка, поэтому дом виден целиком. */
   housePhotoSrc: '/house.webp',
   housePhotoAlt: 'Дом, где пройдёт праздник',
   housePhotoWidth: 1200,

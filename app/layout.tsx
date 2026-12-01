@@ -5,10 +5,6 @@ import { THEME_COLOR } from '@/lib/theme'
 import { WEDDING } from '@/lib/wedding'
 import './globals.css'
 
-/*
- * Каллиграфические шрифты подключены локально (урезаны до латиницы и кириллицы, ~139 КБ):
- * Great Vibes — имена и заголовки, Bad Script — остальной текст. Лицензия SIL OFL — app/fonts.
- */
 const greatVibes = localFont({
   src: [{ path: './fonts/GreatVibes-Regular.woff2', weight: '400', style: 'normal' }],
   variable: '--font-great-vibes',
@@ -47,7 +43,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ru" className={`${greatVibes.variable} ${badScript.variable}`}>
       <head>
-        {/* Без JavaScript анимации не запустятся — показываем всё сразу в конечном состоянии */}
         <noscript>
           <style>{NOSCRIPT_CSS}</style>
         </noscript>

@@ -1,8 +1,4 @@
 // @vitest-environment node
-/**
- * Сквозная проверка API в режиме Postgres: форма → админка (чтение) → удаление → выгрузка.
- * Имитирует Vercel: VERCEL=1 + DATABASE_URL. Нужен TEST_DATABASE_URL (см. storage-postgres.test.ts).
- */
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest'
 import { Pool } from 'pg'
 import { NextRequest } from 'next/server'

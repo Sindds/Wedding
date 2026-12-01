@@ -4,7 +4,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─────────────────────────── База ─────────────────────────── */
 @layer base {
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--color-bg); color-scheme: dark; }
   *, *::before, *::after { box-sizing: border-box; }
@@ -33,10 +32,8 @@
   }
   .skip-link:focus-visible { transform: none; }
 
-  /* ─────────────── Космос: закреплённый фон в несколько слоёв ─────────────── */
   .sky { position: fixed; inset: 0; height: 100lvh; z-index: -1; overflow: hidden; pointer-events: none; background: var(--sky-gradient); --px: 0; --py: 0; }
   .sky-far, .sky-near { position: absolute; inset: 0; transition: transform 1.2s var(--ease-out); }
-  /* лёгкий параллакс за курсором: дальний слой смещается меньше ближнего */
   .sky-far  { transform: translate3d(calc(var(--px) * -8px), calc(var(--py) * -8px), 0); }
   .sky-near { transform: translate3d(calc(var(--px) * -18px), calc(var(--py) * -18px), 0); }
   .sky-milky {
@@ -46,7 +43,6 @@
   @media (orientation: landscape) { .sky-milky { background-image: url('/sky/milky-way-landscape.webp'); } }
   @keyframes milky-breathe { from { opacity: 0.82; } to { opacity: 1; } }
 
-  /* небо медленно вращается, как в Star Walk: полный оборот за 10 минут */
   .sky-rotor {
     position: absolute; left: 50%; top: 50%; width: 170vmax; height: 170vmax; margin: -85vmax 0 0 -85vmax;
     animation: sky-rotate 600s linear infinite;
@@ -73,7 +69,6 @@
     background-size: 523px 431px, 523px 431px, 523px 431px;
     animation: twinkle 4.5s ease-in-out infinite alternate;
   }
-  /* яркие звёзды с лучами — мерцают вразнобой */
   .glint {
     position: absolute; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%;
     background: var(--color-star);
@@ -88,7 +83,6 @@
   .glint--warm { background: var(--color-star-warm); box-shadow: 0 0 6px 2px var(--star-glow-warm), 0 0 18px 6px color-mix(in srgb, var(--gold-300) 25%, transparent); }
   @keyframes twinkle { from { opacity: 0.3; } to { opacity: 1; } }
 
-  /* падающие звёзды: вспыхивают на ~7% цикла, остальное время невидимы — появляются изредка */
   .meteor {
     position: absolute; left: var(--x); top: var(--y); width: clamp(110px, 16vmax, 220px); height: 2px; border-radius: 999px;
     background: linear-gradient(90deg, var(--color-star), color-mix(in srgb, var(--star-300) 45%, transparent) 30%, transparent);
@@ -106,20 +100,17 @@
     100% { opacity: 0; transform: rotate(var(--angle)) translateX(-55vmax); }
   }
 
-  /* ─────────────── Общие секции (всё по центру) ─────────────── */
   .section { position: relative; padding: clamp(3.5rem, 8vw, 6rem) clamp(1rem, 5vw, 4rem); text-align: center; }
   .container { width: 100%; max-width: 70rem; margin: 0 auto; }
   .section-divider { height: 1px; max-width: 70rem; margin: 0 auto; background: var(--hairline); }
   .eyebrow { font-size: var(--text-base); color: var(--color-text-soft); }
   .section-title { font-size: var(--text-2xl); margin-top: var(--space-1); text-align: center; }
 
-  /* ─────────────── Первый экран ─────────────── */
   .hero {
     min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: clamp(0.5rem, 2vh, 1.25rem); padding: clamp(1.5rem, 4vh, 3rem) 1rem clamp(2rem, 5vh, 3rem); text-align: center;
   }
   .hero-stage { width: 100%; display: flex; flex-direction: column; align-items: center; }
-  /* имена вместе над фото; переносится только после «Дмитрий» (между «и» и «Марина» — неразрывный пробел) */
   .names {
     margin: 0; max-width: 100%; text-align: center; position: relative; z-index: 1;
     font-family: var(--font-display); font-weight: 400; line-height: 1.15; font-size: var(--name-size); color: var(--color-text);
@@ -143,7 +134,6 @@
   .hero-lead { font-size: var(--text-lg); color: var(--color-text); }
   .hero-sub { max-width: 34rem; font-size: var(--text-lg); line-height: 1.45; color: var(--color-text-soft); }
 
-  /* ─────────────── Когда и где ─────────────── */
   .details-list { display: grid; grid-template-columns: minmax(0, 1fr); margin: var(--space-8) 0 0; }
   .detail {
     display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-4);
@@ -162,7 +152,6 @@
     .detail:first-child { border-left: 0; }
   }
 
-  /* календарь */
   .calendar {
     width: min(100%, 20rem); padding: var(--space-4) var(--space-3) var(--space-3); border-radius: var(--radius-lg);
     background: var(--panel-bg); border: 1px solid var(--panel-border); box-shadow: var(--shadow-panel);
@@ -182,8 +171,6 @@
   .cal-heart-num { position: relative; z-index: 1; color: var(--color-on-heart); font-size: var(--text-base); line-height: 1; }
   @keyframes heartbeat { 0%, 40%, 100% { transform: scale(1); } 15% { transform: scale(1.12); } 28% { transform: scale(1.04); } }
 
-  /* место под фото дома — арка, как окно */
-  /* рамка повторяет пропорции фото дома (1200×716), поэтому снимок не обрезается */
   .house-photo {
     width: min(100%, 24rem); aspect-ratio: 1200 / 716; border-radius: var(--radius-lg); overflow: hidden;
     box-shadow: 0 0 0 5px color-mix(in srgb, var(--frost-50) 7%, transparent), var(--shadow-panel);
@@ -198,7 +185,6 @@
   }
   .map-link:hover { border-color: var(--color-accent); }
 
-  /* небесные часы */
   .clock { width: min(100%, 16rem); aspect-ratio: 1; }
   .clock svg { width: 100%; height: 100%; }
   .clock-face { fill: var(--panel-bg); stroke: var(--hairline-strong); stroke-width: 1; }
@@ -213,7 +199,6 @@
   .clock-hand-min { fill: var(--color-text); }
   .clock-jewel { fill: var(--color-accent); stroke: var(--space-950); stroke-width: 1.5; }
 
-  /* ─────────────── Ответ гостя (по центру) ─────────────── */
   .rsvp-layout { display: flex; flex-direction: column; align-items: center; gap: var(--space-8); text-align: center; }
   .rsvp-intro { max-width: 34rem; }
   .rsvp-lead { margin-top: var(--space-4); color: var(--color-text-soft); }
@@ -274,7 +259,6 @@
   .footer p { font-family: var(--font-display); font-size: var(--text-xl); color: var(--color-text-soft); }
   .footer svg { color: var(--color-line); }
 
-  /* ─────────────── Карта неба (SVG) ─────────────── */
   .chart-grid { fill: none; stroke: var(--color-text-soft); stroke-opacity: 0.45; stroke-width: 1.4; }
   .chart-grid--soft { stroke-opacity: 0.3; }
   .chart-grid--dash { stroke-opacity: 0.22; stroke-dasharray: 2 7; }
@@ -293,13 +277,11 @@
   .chart-ring, .chart-star-g { transform-box: fill-box; transform-origin: center; }
   @media (min-width: 1024px) { .chart-line { stroke-width: 1.8; } .chart-grid, .chart-meridian { stroke-width: 1; } }
 
-  /* служебные страницы */
   .status-page { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4); padding: 2rem 1rem; text-align: center; }
   .status-title { font-size: var(--text-2xl); font-style: italic; }
   .status-text { color: var(--color-text-soft); max-width: 28rem; margin-bottom: var(--space-4); }
   .btn { text-decoration: none; }
 
-  /* админка */
   .admin-login { min-height: 100svh; display: grid; place-items: center; padding: 1.5rem 1rem; }
   .admin-login-panel { width: 100%; max-width: 26rem; display: flex; flex-direction: column; gap: var(--space-6); }
   .admin { max-width: 70rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 2rem) 4rem; display: flex; flex-direction: column; gap: var(--space-6); }
@@ -323,7 +305,6 @@
   .btn-danger { border-color: var(--color-danger); color: var(--color-danger); }
 }
 
-/* «Уменьшить движение»: мягкое проявление по прозрачности — без сдвигов, размытия и вращения; космос неподвижен */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   [data-reveal] { transform: none !important; filter: none !important; }
@@ -335,12 +316,7 @@
   .sky-far, .sky-near { transform: none !important; }
 }
 
-/*
- * Страховка: если JavaScript не выполнился или упал, через 3,5 с контент проявится сам.
- * CSS-анимация сильнее инлайн-стилей, которыми Motion задаёт начальное «скрытое» состояние.
- * Как только Motion запустился, MotionProvider ставит <html class="motion-ready"> — и страховка отключается.
- * Если JavaScript выключен совсем, всё видно сразу: см. <noscript> в app/layout.tsx.
- */
+/* Если Motion не запустился, CSS снимает начальное скрытое состояние. */
 @keyframes reveal-failsafe { to { opacity: 1; transform: none; filter: none; } }
 @keyframes draw-failsafe { to { stroke-dasharray: none; stroke-dashoffset: 0; } }
 html:not(.motion-ready) [data-reveal] { animation: reveal-failsafe 0.6s ease-out 3.5s forwards; }

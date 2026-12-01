@@ -2,11 +2,6 @@ import { NextRequest, NextResponse } from 'next/server'
 import { checkAdminToken } from '@/lib/auth'
 import { StorageConfigError } from '@/lib/storage'
 
-/**
- * Проверка доступа к админ-API. Токен принимается только в заголовке x-admin-token:
- * в query-строке (?token=) он оседал в истории браузера и логах сервера.
- * Возвращает NextResponse с ошибкой или null, если доступ разрешён.
- */
 export function requireAdmin(req: NextRequest): NextResponse | null {
   const result = checkAdminToken(req.headers.get('x-admin-token'))
   if (result === 'misconfigured') {
@@ -19,7 +14,6 @@ export function requireAdmin(req: NextRequest): NextResponse | null {
   return null
 }
 
-/** Читает JSON-тело с ограничением размера. */
 export async function readJsonBody(
   req: NextRequest,
   maxBytes: number,
@@ -33,11 +27,6 @@ export async function readJsonBody(
   }
 }
 
-/**
- * Ответ на ошибку хранилища для админ-API.
- * Ошибку настройки (нет DATABASE_URL на Vercel) показываем как есть — в ней нет секретов, и она подсказывает,
- * что делать. Прочие ошибки базы пишем в лог Vercel, а наружу отдаём общий текст.
- */
 export function storageErrorResponse(err: unknown, context: string): NextResponse {
   console.error(`[${context}]`, err)
   if (err instanceof StorageConfigError) {

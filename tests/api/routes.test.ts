@@ -7,7 +7,6 @@ import { NextRequest } from 'next/server'
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rsvp-api-'))
 process.env.RSVP_DATA_FILE = path.join(dir, 'rsvp.json')
-// Эти тесты проверяют файловый режим — убираем переменные, которые включили бы Postgres
 delete process.env.DATABASE_URL
 delete process.env.POSTGRES_URL
 delete process.env.VERCEL

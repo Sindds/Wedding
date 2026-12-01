@@ -31,7 +31,6 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   const buffer   = await generateExcel(entries, category)
   const filename = `rsvp_${category}_${new Date().toISOString().slice(0, 10)}.xlsx`
 
-  // Uint8Array вместо Buffer — исправляет ошибку типов TS2345 (Buffer не входит в BodyInit)
   return new NextResponse(new Uint8Array(buffer), {
     status: 200,
     headers: {

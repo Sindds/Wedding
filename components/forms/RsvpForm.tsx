@@ -43,7 +43,6 @@ export default function RsvpForm() {
   const drinksRef = useRef<HTMLButtonElement>(null)
   const customRef = useRef<HTMLInputElement>(null)
 
-  // Черновик: читаем один раз и пропускаем через нормализацию — так старое поле attendance отбрасывается
   useEffect(() => {
     const draft = loadDraft()
     if (draft) setData(normalizeRsvpPayload(draft))
@@ -200,7 +199,6 @@ export default function RsvpForm() {
               </motion.div>
             )}
           </AnimatePresence>
-
 
           <AnimatePresence initial={false}>
             {netError && (

@@ -5,7 +5,6 @@ import StarChart from '@/components/StarChart'
 import { EASE_OUT } from '@/components/motion/tokens'
 import { WEDDING } from '@/lib/wedding'
 
-/** Имя проявляется по буквам: из размытия в резкость — как звезда, выходящая из дымки. */
 function AnimatedName({ text, testId, className, delay }: { text: string; testId: string; className: string; delay: number }) {
   return (
     <motion.span
@@ -37,13 +36,10 @@ export default function HeroSection() {
     <section id="hero" className="hero" aria-labelledby="hero-title">
       <motion.p className="eyebrow" data-reveal="" {...fadeUp(0.2)}>Приглашение на свадьбу</motion.p>
 
-      {/* Заголовок для скринридеров; визуальные крупные имена ниже — декоративные дубли */}
       <h1 id="hero-title" className="sr-only">{WEDDING.partnerA} и {WEDDING.partnerB}</h1>
 
-      {/* Имена вместе, одной строкой над фото; на узком экране перенос только после «Дмитрий» */}
       <p className="names" data-testid="names" aria-hidden="true">
         <AnimatedName text={WEDDING.partnerA} testId="name-a" className="name-a" delay={0.6} />{' '}
-        {/* «и Марина» — единый неразрывный блок: у inline-block браузер разрешает перенос даже после неразрывного пробела */}
         <span className="nowrap">
           <motion.span className="names-amp" data-reveal="" {...fadeUp(0.9)}>и</motion.span>{'\u00a0'}
           <AnimatedName text={WEDDING.partnerB} testId="name-b" className="name-b" delay={1.0} />
@@ -63,7 +59,6 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* сначала приглашение (яркий стиль), под ним дата (приглушённый) */}
       <motion.p className="hero-lead" data-reveal="" {...fadeUp(1.6)}>
         Мы приглашаем Вас на наш свадебный тусич, проведите с нами этот день{'\u00a0'}
         <svg data-testid="heart-inline" className="heart-inline" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
